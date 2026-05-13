@@ -1,0 +1,48 @@
+name: Deploy PIOMDF
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to VPS
+        uses: appleboy/ssh-action@v1.0.3
+
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+
+          script: |
+            set -e
+
+            echo "Starting deployment..."
+
+            cd /opt/piomdf
+
+            git pull origin main
+
+            echo "Installing backend deps..."
+            ./venv/bin/pip install -r requirements.txt
+
+            echo "Running migrations..."
+            ./venv/bin/alembic upgrade head
+
+            echo "Installing frontend deps..."
+            cd /opt/piomdf/interface/web
+
+            /root/.bun/bin/bun install
+
+            echo "Building frontend..."
+            /root/.bun/bin/bun run build
+
+            echo "Restarting services..."
+            systemctl restart piomdf-api
+            systemctl restart piomdf-web
+
+            echo "Deployment complete!"

@@ -1,0 +1,51 @@
+# Malware and binary samples - NEVER commit
+samples/
+*.exe
+*.dll
+*.so
+*.elf
+*.apk
+*.bin
+*.dat
+
+# Model checkpoints - use Google Drive for these
+models/
+*.h5
+*.pt
+*.pth
+*.pkl
+*.ckpt
+
+# Generated runtime artifacts
+/data/
+/reports/
+/quarantine/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+tmp/
+
+**/node_modules/
+**/.next/
+**/.next-build/
+**/.next-typegen/
+**/tsconfig.tsbuildinfo
+**/.turbo/
+**/dist/
+**/build/

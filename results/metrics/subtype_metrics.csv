@@ -1,0 +1,4 @@
+Subtype,Accuracy,Precision,Recall,F1-score,TP,TN,FP,FN
+benign,95.63%,0.00%,0.00%,0.00%,0,569,26,0
+malicious_obfuscated,100.00%,100.00%,100.00%,100.00%,160,0,0,0
+malicious_unpacked,96.09%,100.00%,96.09%,98.01%,418,0,0,17

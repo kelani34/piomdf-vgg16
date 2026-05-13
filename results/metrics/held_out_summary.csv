@@ -1,0 +1,8 @@
+Metric,Value
+Accuracy,96.39%
+Precision,95.70%
+Recall,97.14%
+F1-score,96.41%
+False Positives,26
+False Negatives,17
+Test Loss,0.1087
